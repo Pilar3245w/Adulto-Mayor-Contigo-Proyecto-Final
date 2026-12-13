@@ -4,6 +4,10 @@ export function guardarSesion(d) {
   Object.assign(sesion, { user: null, token: null }, d);
   sessionStorage.setItem('sesion', JSON.stringify(sesion));
 }
+export async function cerrarSesion() {
+  await fetch('/api/logout', { method: 'POST' }).catch(() => {});
+  guardarSesion();
+}
 export async function api(url, method = 'GET', body) {
   const headers = { Authorization: `Bearer ${sesion.token}` };
   if (body && !(body instanceof FormData)) { headers['Content-Type'] = 'application/json'; body = JSON.stringify(body); }

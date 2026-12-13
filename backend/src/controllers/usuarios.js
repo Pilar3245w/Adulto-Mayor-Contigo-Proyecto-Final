@@ -7,8 +7,11 @@ export async function login(req, res) {
   const u = await U.porUsername(username);
   if (!u || !(await bcrypt.compare(password, u.password_hash))) return fallo(res, 'Usuario o contraseña incorrectos', 401);
   const { password_hash, ...user } = u;
-  res.json({ user, token: jwt.sign({ id: u.id }, process.env.JWT_SECRET, { expiresIn: '8h' }) });
+  const token = jwt.sign({ id: u.id }, process.env.JWT_SECRET, { expiresIn: '8h' });
+  res.cookie('token', token, { httpOnly: true, sameSite: 'strict', secure: req.secure }); // para ver las fotografías
+  res.json({ user, token });
 }
+export function logout(req, res) { res.clearCookie('token'); res.json({ ok: true }); }
 export const listar = async (req, res) => res.json(await U.listar());
 export async function guardar(req, res) {
   const b = req.body || {}, id = req.params.id;

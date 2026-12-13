@@ -17,5 +17,5 @@ Abrir http://localhost:8080
 - Las 5 fotos de ejemplo son ilustraciones SVG ficticias.
 
 ## Antes de usar datos reales
-Las fotos en `/uploads` se sirven sin inicio de sesión (con nombres aleatorios).
-Protégelas, configura HTTPS y limita los intentos de inicio de sesión.
+Las fotos solo se ven con sesión iniciada y el inicio de sesión limita los intentos fallidos (5 por usuario, 15 minutos).
+Falta configurar HTTPS (la cookie de sesión se marca `Secure` solo si el proxy envía `X-Forwarded-Proto: https`).
