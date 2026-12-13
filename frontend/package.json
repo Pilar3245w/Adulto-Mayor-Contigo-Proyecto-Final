@@ -1,0 +1,1 @@
+{"name": "contigo-web", "type": "module", "scripts": {"build": "vite build"}, "dependencies": {"vue": "^3.5.0", "vue-router": "^4.5.0", "bootstrap": "^5.3.0"}, "devDependencies": {"vite": "^6.3.0", "@vitejs/plugin-vue": "^5.2.0"}}

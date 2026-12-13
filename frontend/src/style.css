@@ -1,0 +1,362 @@
+/* Hoja de estilos CSS */
+
+/* Colores (paleta avena y beige) */
+:root {
+    --blanco: #FFFFFF;
+    --porcelana: #F4F1EC;
+    --lino: #E8E2D8;
+    --beige: #DAD3C6;
+    --avena: #CFC7B8;
+    --avena-oscuro: #BEB4A2;
+    --cafe: #6B5E4C;
+    --cafe-oscuro: #574C3D;
+    --texto: #3D362C;
+    --rojo: #9B4A3F;
+    --rojo-oscuro: #823D34;
+    --bs-link-color-rgb: 107, 94, 76;
+    --bs-link-hover-color-rgb: 61, 54, 44;
+}
+
+/* Base */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: var(--porcelana);
+    color: var(--texto);
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+}
+
+.error {
+    margin: 0;
+    color: var(--rojo);
+}
+
+/* Menú lateral */
+aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 240px;
+    padding: 20px;
+    background: var(--beige);
+    color: var(--texto);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+nav {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+nav a {
+    padding: 10px;
+    border-radius: 8px;
+    color: var(--texto);
+    text-decoration: none;
+}
+
+nav a:hover {
+    background: var(--lino);
+}
+
+nav a.router-link-exact-active {
+    background: var(--blanco);
+    font-weight: 600;
+}
+
+/* Tarjetas e Inicio */
+.panel {
+    margin: 14px 0;
+    padding: 18px;
+    background: var(--blanco);
+    border: 1px solid var(--beige);
+    border-radius: 12px;
+}
+
+.cifras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+}
+
+.cifras .panel {
+    border-top: 5px solid var(--avena);
+}
+
+.cifras b {
+    display: block;
+    font-size: 2.4rem;
+    color: var(--cafe);
+}
+
+/* Formularios y tablas */
+.rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    align-items: end;
+    gap: 14px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-control,
+.form-select {
+    border-color: var(--avena);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--cafe);
+    box-shadow: 0 0 0 .2rem #CFC7B880;
+}
+
+.barra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.barra input {
+    max-width: 340px;
+}
+
+.tabla {
+    overflow-x: auto;
+}
+
+.table {
+    --bs-table-color: var(--texto);
+    --bs-table-border-color: var(--lino);
+    --bs-table-hover-bg: var(--porcelana);
+}
+
+.mini,
+.grande {
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.mini {
+    width: 48px;
+    height: 48px;
+}
+
+.grande {
+    width: 160px;
+    height: 160px;
+}
+
+/* Botones */
+.btn-success,
+.btn-primary {
+    --bs-btn-bg: var(--cafe);
+    --bs-btn-border-color: var(--cafe);
+    --bs-btn-hover-bg: var(--cafe-oscuro);
+    --bs-btn-hover-border-color: var(--cafe-oscuro);
+    --bs-btn-active-bg: var(--texto);
+    --bs-btn-active-border-color: var(--texto);
+    --bs-btn-disabled-bg: #9C9282;
+    --bs-btn-disabled-border-color: #9C9282;
+}
+
+/* Botón "Editar" de la tabla */
+td a.btn-success {
+    --bs-btn-color: var(--texto);
+    --bs-btn-bg: var(--avena);
+    --bs-btn-border-color: var(--avena);
+    --bs-btn-hover-color: var(--texto);
+    --bs-btn-hover-bg: var(--avena-oscuro);
+    --bs-btn-hover-border-color: var(--avena-oscuro);
+}
+
+.btn-danger {
+    --bs-btn-bg: var(--rojo);
+    --bs-btn-border-color: var(--rojo);
+    --bs-btn-hover-bg: var(--rojo-oscuro);
+    --bs-btn-hover-border-color: var(--rojo-oscuro);
+}
+
+/* Ficha del adulto mayor */
+.ficha {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.ficha > div:first-child {
+    flex: 1 1 260px;
+}
+
+.ficha p:last-child {
+    margin-bottom: 0;
+}
+
+.ficha .foto {
+    position: relative;
+    flex: 0 1 360px;
+    min-height: 280px;
+}
+
+.ficha .foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Login */
+.login {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 90px 16px 24px;
+    background: linear-gradient(var(--porcelana), var(--avena));
+}
+
+.login form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(448px, 100%);
+    padding: 0 32px 34px;
+    background: var(--blanco);
+    border-radius: 28px;
+    box-shadow: 0 18px 40px #6B5E4C33;
+}
+
+.login .circulo {
+    display: grid;
+    place-items: center;
+    width: 140px;
+    height: 140px;
+    margin: -70px auto 0;
+    background: var(--cafe);
+    background-clip: padding-box;
+    border: 16px solid #CFC7B899;
+    border-radius: 50%;
+}
+
+.login .circulo img {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+}
+
+.login h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+.login p {
+    margin: 0;
+    font-size: .9rem;
+    text-align: center;
+}
+
+.login .campo {
+    display: flex;
+    height: 52px;
+    background: var(--lino);
+}
+
+.login .campo span {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    background: var(--beige);
+}
+
+.login .campo svg {
+    width: 20px;
+    fill: var(--cafe);
+}
+
+.login .campo input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 14px;
+    background: transparent;
+    border: 0;
+    font: inherit;
+}
+
+.login .opciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: .85rem;
+}
+
+.login .opciones label {
+    flex-direction: row;
+    align-items: center;
+}
+
+.login .opciones button {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--cafe);
+    font-style: italic;
+}
+
+.login .entrar {
+    padding: 14px;
+    background: var(--cafe);
+    border: 0;
+    color: var(--blanco);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Celular e impresión */
+@media (max-width: 700px) {
+    .app {
+        flex-direction: column;
+    }
+
+    aside {
+        width: 100%;
+    }
+
+    main {
+        padding: 14px;
+    }
+}
+
+@media print {
+    aside,
+    .no-print {
+        display: none;
+    }
+}
