@@ -1,5 +1,5 @@
 import { q } from '../config/db.js';
-// Parámetros: [desde, hasta, estado]. Las fechas filtran por fecha de registro del adulto mayor.
+// Parámetros:Las fechas filtran por fecha de registro del adulto mayor.
 const A = `FROM adultos_mayores WHERE ($1::date IS NULL OR fecha_registro::date >= $1)
  AND ($2::date IS NULL OR fecha_registro::date <= $2) AND ($3::text IS NULL OR estado_caso = $3)`;
 export const tarjetas = async p => (await q(`SELECT count(*)::int total,
